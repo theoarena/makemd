@@ -11,6 +11,7 @@ import { WorkspaceLeaf, WorkspaceMobileDrawer } from "obsidian";
 import React from "react";
 import i18n from "shared/i18n";
 import { windowFromDocument } from "shared/utils/dom";
+import { toggleAllSections } from "shared/utils/makemd/spaces";
 import { FILE_TREE_VIEW_TYPE } from "./navigator/NavigatorView";
 
 export const showMainMenu = (
@@ -18,14 +19,6 @@ export const showMainMenu = (
   superstate: Superstate,
   plugin: MakeMDPlugin
 ) => {
-  const toggleSections = (collapse: boolean) => {
-    const spaces =
-      superstate.focuses[superstate.settings.currentWaypoint].paths;
-    const newSections = collapse ? [] : spaces;
-    superstate.settings.expandedSpaces = newSections;
-    superstate.saveSettings();
-  };
-
   const isMobile =
     plugin.app.workspace.leftSplit && isTouchScreen(superstate.ui);
 
@@ -93,7 +86,7 @@ export const showMainMenu = (
     name: i18n.menu.collapseAllSections,
     icon: "ui//chevrons-down-up",
     onClick: () => {
-      toggleSections(true);
+      toggleAllSections(superstate, true);
     },
   });
 
@@ -101,7 +94,7 @@ export const showMainMenu = (
     name: i18n.menu.expandAllSections,
     icon: "ui//chevrons-up-down",
     onClick: () => {
-      toggleSections(false);
+      toggleAllSections(superstate, false);
     },
   });
 

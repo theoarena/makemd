@@ -7,6 +7,7 @@ import { default as t } from "shared/i18n";
 import { BlinkMode } from "shared/types/blink";
 import { Warning } from "shared/types/Warning";
 import { windowFromDocument } from "shared/utils/dom";
+import { toggleAllSections } from "shared/utils/makemd/spaces";
 import { defaultAddAction } from "../UI/Menus/navigator/showSpaceAddMenu";
 interface MainMenuComponentProps {
   superstate: Superstate;
@@ -107,6 +108,31 @@ export const MainMenu = (props: MainMenuComponentProps) => {
               ></div>
             </div>
           )}
+        </div>
+
+        <div
+          aria-label={t.menu.expandAllSections}
+          className="mk-main-menu-button"
+          onClick={() => toggleAllSections(superstate, false)}
+        >
+          <div
+            className="mk-icon-small"
+            dangerouslySetInnerHTML={{
+              __html: props.superstate.ui.getSticker("ui//chevrons-up-down"),
+            }}
+          ></div>
+        </div>
+        <div
+          aria-label={t.menu.collapseAllSections}
+          className="mk-main-menu-button"
+          onClick={() => toggleAllSections(superstate, true)}
+        >
+          <div
+            className="mk-icon-small"
+            dangerouslySetInnerHTML={{
+              __html: props.superstate.ui.getSticker("ui//chevrons-down-up"),
+            }}
+          ></div>
         </div>
 
         <button

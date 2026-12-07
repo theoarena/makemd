@@ -9,6 +9,7 @@ import { BlinkMode } from "shared/types/blink";
 import { ISuperstate } from "shared/types/superstate";
 import { Warning } from "shared/types/Warning";
 import { windowFromDocument } from "shared/utils/dom";
+import { toggleAllSections } from "shared/utils/makemd/spaces";
 import MakeBasicsPlugin from "../basics";
 
 export const replaceMobileMainMenu = (
@@ -128,6 +129,31 @@ export const ObsidianMobileMainMenu = (props: {
               ></div>
             </div>
           )}
+        </div>
+
+        <div
+          aria-label={i18n.menu.expandAllSections}
+          className="mk-main-menu-button"
+          onClick={() => toggleAllSections(props.superstate, false)}
+        >
+          <div
+            className="mk-icon-small"
+            dangerouslySetInnerHTML={{
+              __html: uiIconSet["chevrons-up-down"],
+            }}
+          ></div>
+        </div>
+        <div
+          aria-label={i18n.menu.collapseAllSections}
+          className="mk-main-menu-button"
+          onClick={() => toggleAllSections(props.superstate, true)}
+        >
+          <div
+            className="mk-icon-small"
+            dangerouslySetInnerHTML={{
+              __html: uiIconSet["chevrons-down-up"],
+            }}
+          ></div>
         </div>
 
         <button
